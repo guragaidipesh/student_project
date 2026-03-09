@@ -7,19 +7,19 @@ const StudentList = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        const fetchStudents = async () => {
+            try {
+                const response = await getStudents();
+                setStudents(response.data);
+                setLoading(false);
+            } catch (error) {
+                console.error('Error fetching students:', error);
+                setLoading(false);
+            }
+        };
+
         fetchStudents();
     }, []);
-
-    const fetchStudents = async () => {
-        try {
-            const response = await getStudents();
-            setStudents(response.data);
-            setLoading(false);
-        } catch (error) {
-            console.error('Error fetching students:', error);
-            setLoading(false);
-        }
-    };
 
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this student?')) {

@@ -18,20 +18,20 @@ const StudentForm = () => {
     const isEditMode = Boolean(id);
 
     useEffect(() => {
+        const fetchStudent = async () => {
+            try {
+                const response = await getStudent(id);
+                setFormData(response.data);
+            } catch (err) {
+                console.error('Error fetching student:', err);
+                setError('Failed to load student data.');
+            }
+        };
+
         if (isEditMode) {
             fetchStudent();
         }
-    }, [id]);
-
-    const fetchStudent = async () => {
-        try {
-            const response = await getStudent(id);
-            setFormData(response.data);
-        } catch (err) {
-            console.error('Error fetching student:', err);
-            setError('Failed to load student data.');
-        }
-    };
+    }, [id, isEditMode]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
